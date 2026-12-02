@@ -670,19 +670,21 @@ pub fn change_overlay_position_setting(app: AppHandle, position: String) -> Resu
     Ok(())
 }
 
+/// Parses a style name the way settings are stored (serde's lowercase names),
+/// so every `OverlayStyle` variant is accepted without a hand-kept list.
+/// A hand-written match here once missed `island` and silently saved `minimal`.
+fn parse_overlay_style(style: &str) -> Option<OverlayStyle> {
+    serde_json::from_value(serde_json::Value::String(style.to_owned())).ok()
+}
+
 #[tauri::command]
 #[specta::specta]
 pub fn change_overlay_style_setting(app: AppHandle, style: String) -> Result<(), String> {
     let mut settings = settings::get_settings(&app);
-    let parsed = match style.as_str() {
-        "none" => OverlayStyle::None,
-        "minimal" => OverlayStyle::Minimal,
-        "live" => OverlayStyle::Live,
-        other => {
-            warn!("Invalid overlay style '{}', defaulting to minimal", other);
-            OverlayStyle::Minimal
-        }
-    };
+    let parsed = parse_overlay_style(&style).unwrap_or_else(|| {
+        warn!("Invalid overlay style '{}', defaulting to minimal", style);
+        OverlayStyle::Minimal
+    });
     settings.overlay_style = parsed;
     settings::write_settings(&app, settings);
 
@@ -1445,6 +1447,22 @@ pub async fn get_available_accelerators() -> crate::managers::transcription::Ava
 mod tests {
     use handy_keys::Hotkey;
     use tauri_plugin_global_shortcut::Shortcut;
+
+    use super::parse_overlay_style;
+    use crate::settings::OverlayStyle;
+
+    #[test]
+    fn every_overlay_style_the_ui_offers_is_accepted() {
+        for (name, style) in [
+            ("none", OverlayStyle::None),
+            ("minimal", OverlayStyle::Minimal),
+            ("live", OverlayStyle::Live),
+            ("island", OverlayStyle::Island),
+        ] {
+            assert_eq!(parse_overlay_style(name), Some(style), "rejected {name}");
+        }
+        assert_eq!(parse_overlay_style("bogus"), None);
+    }
 
     #[test]
     fn compound_shortcut_keys_parse_on_both_backends() {
