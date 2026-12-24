@@ -9,7 +9,7 @@ Hold a shortcut, speak, let go, and the text is typed into whatever app you're u
 Ten-Four is a fork of [Handy](https://github.com/cjpais/Handy) by [CJ Pais](https://github.com/cjpais).
 Handy does the hard part: local speech recognition, recording, shortcuts and the desktop app itself.
 Ten-Four adds a layer of writing tools and a new interface on top.
-If you want the original, cross-platform app, use [Handy](https://handy.computer) and consider [supporting it](https://handy.computer/donate).
+If you want the original, cross-platform app, use [Handy](https://handy.computer).
 
 ## What Ten-Four adds
 
