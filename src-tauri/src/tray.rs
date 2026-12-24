@@ -668,7 +668,10 @@ pub fn copy_last_transcript(app: &AppHandle) {
 
 #[cfg(test)]
 mod tests {
-    use super::{last_transcript_text, load_tray_icon, MenuInputs, TrayDesired, TrayIconState};
+    use super::{
+        get_icon_path, last_transcript_text, load_tray_icon, AppTheme, MenuInputs, TrayDesired,
+        TrayIconState,
+    };
     use crate::managers::history::HistoryEntry;
 
     fn build_entry(transcription: &str, post_processed: Option<&str>) -> HistoryEntry {
@@ -719,6 +722,48 @@ mod tests {
         let dir = tempfile::tempdir().expect("failed to create tempdir");
         let missing = dir.path().join("does_not_exist.png");
         assert!(load_tray_icon(Ok(missing)).is_err());
+    }
+
+    /// macOS shows tray icons as template images: it keeps the alpha channel
+    /// and drops the color. A state that differs only in color, or in a few
+    /// pixels, looks the same as another state in the menu bar.
+    #[test]
+    fn tray_states_have_visibly_different_shapes() {
+        const MIN_CHANGED_PERCENT: usize = 5;
+
+        let alpha = |icon_path: &str| -> Vec<u8> {
+            let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(icon_path);
+            let icon = load_tray_icon(Ok(file)).expect("tray icon should load");
+            icon.rgba().iter().skip(3).step_by(4).copied().collect()
+        };
+
+        for theme in [AppTheme::Dark, AppTheme::Light] {
+            let icons = [
+                (TrayIconState::Idle, false),
+                (TrayIconState::Idle, true),
+                (TrayIconState::Recording, false),
+                (TrayIconState::Transcribing, false),
+            ]
+            .map(|(state, warning)| get_icon_path(theme.clone(), state, warning));
+
+            for (i, first) in icons.iter().enumerate() {
+                for second in &icons[i + 1..] {
+                    let (a, b) = (alpha(first), alpha(second));
+                    assert_eq!(a.len(), b.len(), "{first} and {second} differ in size");
+                    let changed = a
+                        .iter()
+                        .zip(&b)
+                        .filter(|(a, b)| a.abs_diff(**b) > 64)
+                        .count();
+                    assert!(
+                        changed * 100 >= a.len() * MIN_CHANGED_PERCENT,
+                        "{first} and {second} look the same as template images: \
+                         {changed} of {} alpha pixels differ",
+                        a.len()
+                    );
+                }
+            }
+        }
     }
 
     #[test]
