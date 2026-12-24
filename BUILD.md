@@ -142,7 +142,7 @@ sudo mkdir -p /usr/lib/Handy
 sudo cp -a src-tauri/transcribe-libs/. /usr/lib/Handy/
 ```
 
-Resources only need re-copying if they change upstream (new icons, sounds, models, etc.).
+Resources only need re-copying if they change (new icons, sounds, models, etc.).
 
 ## Troubleshooting
 
@@ -174,9 +174,6 @@ codesign -dr - /Applications/Ten-Four.app 2>&1
 
 An ad-hoc requirement contains a `cdhash`; a changed requirement confirms the rebuild is
 not covered by the old grant. The reset procedure does not require this check.
-
-Handy [issue #1618](https://github.com/cjpais/Handy/issues/1618) has the original onboarding
-and stale-permission report.
 
 ### AppImage build fails on Arch / rolling-release distros
 
