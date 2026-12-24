@@ -1,13 +1,13 @@
 # NixOS module for Handy speech-to-text
 #
 # Handles system-level configuration that the package wrapper cannot:
-#   - udev rule for /dev/uinput (rdev grab() needs it for virtual input)
+#   - udev rule for /dev/uinput (handy-keys needs it for virtual input)
 #
 # Note: users must add themselves to the "input" group for evdev hotkey access.
 #
 # Usage in your flake:
 #
-#   inputs.handy.url = "github:cjpais/Handy";
+#   inputs.handy.url = "github:kmuz-dev/ten-four";
 #
 #   nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
 #     modules = [
@@ -38,7 +38,7 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
 
-    # rdev grab() creates virtual input devices via /dev/uinput.
+    # handy-keys creates virtual input devices via /dev/uinput.
     # Default permissions are crw------- root root — open it to the input group.
     services.udev.extraRules = ''
       KERNEL=="uinput", GROUP="input", MODE="0660"

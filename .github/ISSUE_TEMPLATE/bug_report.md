@@ -9,7 +9,6 @@ assignees: ""
 ## Before You Submit
 
 Please search [existing issues](../issues) first.
-This tracker is for Ten-Four only. Please don't report Ten-Four problems to the Handy project.
 
 ## Bug Description
 
