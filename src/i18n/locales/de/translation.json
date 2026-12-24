@@ -175,7 +175,6 @@
       "availableModels": "Zum Download verfügbar",
       "searchPlaceholder": "Modelle nach Namen suchen…",
       "rescan": {
-        "label": "Neu scannen",
         "tooltip": "Erneut nach Modellen scannen, die außerhalb von Ten-Four zum Modellordner oder Hugging-Face-Cache hinzugefügt wurden"
       }
     },
@@ -544,11 +543,6 @@
         "title": "Tastatur-Implementierung",
         "description": "Wähle das Backend für Tastaturkürzel.",
         "bindingsReset": "Tastaturkürzel waren inkompatibel und wurden auf die Standardwerte zurückgesetzt"
-      },
-      "paths": {
-        "appData": "App-Daten:",
-        "models": "Modelle:",
-        "settings": "Einstellungen:"
       },
       "pasteDelay": {
         "title": "Einfügeverzögerung (vorher)",

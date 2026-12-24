@@ -225,7 +225,6 @@
         "translation": "Filter models that support translation to English"
       },
       "rescan": {
-        "label": "Rescan",
         "tooltip": "Rescan for models added to the models folder or Hugging Face cache outside Ten-Four"
       },
       "noModelsMatch": "No models match this filter."
@@ -558,11 +557,6 @@
         "title": "Keyboard Implementation",
         "description": "Choose the keyboard shortcut backend.",
         "bindingsReset": "Keyboard shortcuts were incompatible and reset to defaults"
-      },
-      "paths": {
-        "appData": "App Data:",
-        "models": "Models:",
-        "settings": "Settings:"
       },
       "pasteDelay": {
         "title": "Paste Delay (Before)",

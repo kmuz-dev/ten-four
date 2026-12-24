@@ -255,7 +255,6 @@
       "noModelsMatch": "이 필터에 맞는 모델이 없습니다.",
       "searchPlaceholder": "이름으로 모델 검색…",
       "rescan": {
-        "label": "다시 스캔",
         "tooltip": "Ten-Four 외부에서 모델 폴더 또는 Hugging Face 캐시에 추가된 모델을 다시 스캔합니다"
       }
     },
@@ -584,11 +583,6 @@
         "verdictOk": "키 이벤트가 Ten-Four에 정상적으로 도달하고 있습니다.",
         "verdictNoEvents": "이벤트가 감지되지 않았습니다. 테스트 중에 키를 누르셨나요?",
         "failed": "진단 실패: {{error}}"
-      },
-      "paths": {
-        "appData": "앱 데이터:",
-        "models": "모델:",
-        "settings": "설정:"
       },
       "whatsNewPreview": {
         "title": "새 소식 미리보기",

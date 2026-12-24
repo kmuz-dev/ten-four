@@ -226,7 +226,6 @@
       "noModelsMatch": "沒有符合此篩選條件的模型",
       "searchPlaceholder": "依名稱搜尋模型…",
       "rescan": {
-        "label": "重新掃描",
         "tooltip": "重新掃描在 Ten-Four 之外新增到模型資料夾或 Hugging Face 快取中的模型"
       }
     },
@@ -544,11 +543,6 @@
         "title": "鍵盤實作",
         "description": "選擇鍵盤快捷鍵的後端",
         "bindingsReset": "鍵盤快捷鍵不相容，已重設為預設值"
-      },
-      "paths": {
-        "appData": "應用程式資料:",
-        "models": "模型:",
-        "settings": "設定:"
       },
       "pasteDelay": {
         "title": "貼上延遲（前）",

@@ -225,7 +225,6 @@
         "translation": "Filtra els models que admeten la traducció a l'anglès"
       },
       "rescan": {
-        "label": "Torna a cercar",
         "tooltip": "Torna a cercar models afegits a la carpeta de models o a la memòria cau de Hugging Face des de fora del Ten-Four"
       },
       "noModelsMatch": "Cap model no coincideix amb aquest filtre."
@@ -558,11 +557,6 @@
         "title": "Implementació del teclat",
         "description": "Tria el motor de dreceres de teclat.",
         "bindingsReset": "Les dreceres de teclat eren incompatibles i s'han restablert als valors per defecte"
-      },
-      "paths": {
-        "appData": "Dades de l'aplicació:",
-        "models": "Models:",
-        "settings": "Configuració:"
       },
       "pasteDelay": {
         "title": "Retard abans d'enganxar",

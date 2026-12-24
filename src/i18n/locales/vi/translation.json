@@ -175,7 +175,6 @@
       "availableModels": "Có sẵn để tải xuống",
       "searchPlaceholder": "Tìm mô hình theo tên…",
       "rescan": {
-        "label": "Quét lại",
         "tooltip": "Quét lại các mô hình được thêm vào thư mục mô hình hoặc bộ nhớ đệm Hugging Face bên ngoài Ten-Four"
       }
     },
@@ -544,11 +543,6 @@
         "title": "Triển khai bàn phím",
         "description": "Chọn hệ thống xử lý phím tắt.",
         "bindingsReset": "Các phím tắt không tương thích và đã được đặt lại về mặc định"
-      },
-      "paths": {
-        "appData": "Dữ liệu ứng dụng:",
-        "models": "Mô hình:",
-        "settings": "Cài đặt:"
       },
       "pasteDelay": {
         "title": "Độ trễ dán (trước)",

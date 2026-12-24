@@ -175,7 +175,6 @@
       "availableModels": "ダウンロード可能",
       "searchPlaceholder": "モデルを名前で検索…",
       "rescan": {
-        "label": "再スキャン",
         "tooltip": "Ten-Four を使わずに models フォルダーまたは Hugging Face キャッシュに追加されたモデルを再スキャンします"
       }
     },
@@ -544,11 +543,6 @@
         "title": "キーボード実装",
         "description": "キーボードショートカットのバックエンドを選択してください。",
         "bindingsReset": "キーボードショートカットに互換性がなかったため、デフォルトにリセットされました"
-      },
-      "paths": {
-        "appData": "アプリデータ:",
-        "models": "モデル:",
-        "settings": "設定:"
       },
       "pasteDelay": {
         "title": "貼り付け遅延(前)",
