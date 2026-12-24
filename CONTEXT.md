@@ -45,8 +45,8 @@ Outside locked identity artwork, Tally remains reserved for active recording sta
 
 ## Approved source
 
-- Direction: `design/ten-four-logo-exploration/aesthetic-variations/cassette-futurism/concept-board-v2.png`
-- Decision record: `design/ten-four-logo-exploration/direction-approved.md`
+- Concept boards and decision record: the `design/` folder at tag `v0.9.7`.
+  Read the decision with `git show v0.9.7:design/ten-four-logo-exploration/direction-approved.md`.
 - Frontend vectors: `src/components/icons/HandyMark.tsx`
 - Platform generator: `scripts/gen_brand_assets.py`
 
