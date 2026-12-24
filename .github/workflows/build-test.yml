@@ -37,8 +37,6 @@ jobs:
       platform: ${{ matrix.platform }}
       target: ${{ matrix.target }}
       build-args: ${{ matrix.args }}
-      sign-binaries: false
       asset-prefix: "ten-four-test"
       upload-artifacts: true
       is-debug-build: ${{ contains(matrix.args, '--debug') }}
-    secrets: inherit
