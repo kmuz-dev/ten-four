@@ -146,11 +146,23 @@ def app_icon(px=1024, state="idle"):
 
 
 def tray(ink, state="idle", badge=False, px=64):
-    """Render the one-color pocket recorder on the 32-unit tray grid."""
+    """Render the one-color pocket recorder on the 32-unit tray grid.
+
+    macOS uses these as template images: it keeps the alpha channel and drops
+    the color. So each state has its own shape, and Tally is only an extra cue
+    on Windows, which shows the color.
+
+    - idle: an outline
+    - recording: a solid body with the display and controls cut out
+    - transcribing: an outline with a solid display
+    """
     big = px * SS
     unit = big / 32
     image = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
+    recording = state == "recording"
+    transcribing = state == "transcribing"
+    control = (0, 0, 0, 0) if recording else ink
 
     draw.rounded_rectangle(
         (21.5 * unit, 0.5 * unit, 25.5 * unit, 7 * unit),
@@ -161,28 +173,34 @@ def tray(ink, state="idle", badge=False, px=64):
     draw.rounded_rectangle(
         (3 * unit, 5 * unit, 29 * unit, 30 * unit),
         4 * unit,
+        fill=ink if recording else None,
         outline=ink,
         width=round(2.1 * unit),
     )
     draw.rounded_rectangle(
         (7 * unit, 9 * unit, 25 * unit, 17 * unit),
         2 * unit,
-        outline=ink,
+        fill=ink if transcribing else (0, 0, 0, 0),
+        outline=control,
         width=round(1.7 * unit),
     )
 
-    cx, cy, radius = 10 * unit, 23 * unit, 2.3 * unit
-    if state == "transcribing":
-        draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=ink, width=round(1.1 * unit))
+    # While recording, the light moves left so its clear ring misses the stop key.
+    cx, cy, radius = (9.4 if recording else 10) * unit, 23 * unit, 2.3 * unit
+    record = (cx - radius, cy - radius, cx + radius, cy + radius)
+    if recording:
+        # The clear ring keeps the record light visible without its color.
+        ring = 3.5 * unit
+        draw.ellipse((cx - ring, cy - ring, cx + ring, cy + ring), fill=control)
+        draw.ellipse(record, fill=TALLY)
+    elif transcribing:
+        draw.ellipse(record, outline=ink, width=round(1.1 * unit))
     else:
-        draw.ellipse(
-            (cx - radius, cy - radius, cx + radius, cy + radius),
-            fill=TALLY if state == "recording" else ink,
-        )
-    draw.rounded_rectangle((14 * unit, 20.7 * unit, 18.6 * unit, 25.3 * unit), unit, fill=ink)
+        draw.ellipse(record, fill=ink)
+    draw.rounded_rectangle((14 * unit, 20.7 * unit, 18.6 * unit, 25.3 * unit), unit, fill=control)
     draw.polygon(
         [(21.5 * unit, 20.5 * unit), (26.5 * unit, 23.3 * unit), (21.5 * unit, 26.1 * unit)],
-        fill=ink,
+        fill=control,
     )
 
     if badge:
