@@ -45,9 +45,8 @@ For detailed platform-specific build setup, see [BUILD.md](BUILD.md).
 ## Architecture Overview
 
 Ten-Four is a desktop speech-to-text application built with Tauri 2.x (Rust backend + React/TypeScript frontend).
-It started as a fork of [Handy](https://github.com/cjpais/Handy) and is now developed on its own.
-Handy changes are never merged or pulled in automatically, and the app has no self-updater.
-The binary, bundle identifier and `HANDY_*` environment variables keep the old name on purpose.
+It is developed on its own: changes from other repositories are never merged or pulled in automatically, and the app has no self-updater.
+The binary, bundle identifier and environment variables use a different name from the product on purpose, so don't rename them.
 
 ### Backend Structure (src-tauri/src/)
 
@@ -192,14 +191,14 @@ Access debug features: `Cmd+Shift+D` (macOS) or `Ctrl+Shift+D` (Windows/Linux)
 ## Platform Notes
 
 - **macOS**: Metal acceleration, accessibility permissions required for keyboard shortcuts
-- **Windows**: Vulkan acceleration. Implicit Vulkan layers (overlays, capture hooks) are disabled for the Handy process via `VK_LOADER_LAYERS_DISABLE=~implicit~` set in `main.rs`; opt out with `HANDY_KEEP_VULKAN_IMPLICIT_LAYERS=1` or by setting `VK_LOADER_LAYERS_DISABLE` yourself
+- **Windows**: Vulkan acceleration. Implicit Vulkan layers (overlays, capture hooks) are disabled for the app process via `VK_LOADER_LAYERS_DISABLE=~implicit~` set in `main.rs`; opt out with `HANDY_KEEP_VULKAN_IMPLICIT_LAYERS=1` or by setting `VK_LOADER_LAYERS_DISABLE` yourself
 - **Linux**: OpenBLAS + Vulkan, limited Wayland support, overlay uses GTK layer shell (disable with `HANDY_NO_GTK_LAYER_SHELL=1`)
 
 ## GitHub workflow for AI coding assistants
 
 - **Pull requests:** the base branch is `personal`. Say what changed, why, and how you tested it.
 - **Bugs:** use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
-- **Where to send things:** this repository only. Never open issues, pull requests or discussions on the Handy project for Ten-Four work.
+- **Where to send things:** this repository only. Never open issues, pull requests or discussions on another project for Ten-Four work.
 - **Translations:** follow [CONTRIBUTING_TRANSLATIONS.md](CONTRIBUTING_TRANSLATIONS.md).
 - **Full contributor workflow:** [CONTRIBUTING.md](CONTRIBUTING.md).
 
