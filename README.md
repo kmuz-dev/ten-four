@@ -13,7 +13,7 @@ Hold a shortcut, speak, let go, and the text is typed into whatever app you're u
 - **Snippets** expand a short spoken phrase into text you type often.
 - **Spoken line breaks** let you say "new line" or "new paragraph".
 - **The recording island** sits in the Mac's notch and shows your words live while you speak.
-- **Its own look and sound**: the Tally Light design system, the pocket-recorder icon and start and stop sounds.
+- **Its own look and sound**: the Tally Light design system, the cassette-player icon and start and stop sounds.
 
 ## Privacy
 

@@ -29,16 +29,12 @@ const nameWordmark = renderToStaticMarkup(<TenFourWordmark height={8} />);
 assert.match(nameWordmark, /width="61"/);
 
 const appIcon = renderToStaticMarkup(<HandyAppIcon size={64} />);
-assert.match(appIcon, /viewBox="8 8 112 112"/);
-assert.equal(
-  (appIcon.match(/#FF4A26/g) ?? []).length,
-  2,
-  "app icon keeps Tally for the 10.4 decimal and the record control only",
-);
+assert.match(appIcon, /<img src="[^"]*app-icon[^"]*\.png"/);
+assert.match(appIcon, /width="64" height="64"/);
 assert.match(
   appIcon,
-  /<rect x="12" y="12" width="104" height="104" rx="23.5"/,
-  "the squircle is the recorder face itself, edge to edge",
+  /alt=""/,
+  "the lockup already says Ten-Four, so the picture adds no second name",
 );
 
 console.log("HandyMark: all assertions passed");

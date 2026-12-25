@@ -109,13 +109,20 @@ Implementation: `src-tauri/src/overlay.rs` (notch detection from `NSScreen`, top
 
 ## Mark
 
-- **Pocket recorder:** a compact cassette recorder and walkie-talkie hybrid with a channel display, short antenna, and record, stop, and play controls.
 - **Numeric wordmark:** custom `10.4` vector lettering with a permanently orange period. It is used for onboarding and larger identity moments.
 - **Name wordmark:** custom uppercase `TEN-FOUR` vector lettering from the approved secondary lockup. It is used in compact horizontal application chrome.
-- **App icon:** the warm squircle is the pocket recorder face itself, edge to edge: a full-width `10.4` display over three transport keys. No recorder drawn inside the tile.
-- **Menu bar:** a one-color recorder outline. Its record control fills with Tally only while recording.
-- Drawn by `scripts/gen_brand_assets.py`, which writes every tray icon and the 1024px master `src-tauri/icons/app-icon.png`.
-  `bun run tauri icon src-tauri/icons/app-icon.png` regenerates the platform icon sets.
+- **App icon:** Reel zero, a cassette player seen face on.
+  The tile is the player itself: a graphite door with a window, one shut line, and a metal key bed.
+  Behind the window is `10.4`, and its zero is a tape reel. Below are one orange record key and two knurled metal keys.
+- **Surface:** bevelled edges, one large softbox from the upper left, and fine moulded grain on the graphite parts.
+- **Small drawing:** at 24 px and below the number cannot be read. The macOS and Windows icon files switch to a drawing with only the reel and the record key, and both are larger. macOS also uses it at 16 pt on a Retina screen.
+- **No painted shadow:** the margin round the tile stays clear. macOS adds its own edge and shadow, and it puts an icon with a painted shadow on a gray plate.
+- **Menu bar:** a one-color recorder with one shape for each state: an outline when idle, a solid body while recording, and an outline with a solid display while transcribing.
+- **Color tray icon (Linux):** the small drawing. Its window is dark when idle, Tally orange while recording, and cream while transcribing.
+- **Source:** the logo is a 3D model in `scripts/app-icon`.
+  `node scripts/render_app_icon.mjs` renders it into the PNG masters in the same folder. Run it only when the shape, finish or light changes.
+  `uv run scripts/gen_brand_assets.py` builds every icon file from the masters and draws the menu bar icons.
+  `bun run test:brand-assets` checks the result.
   In the UI: `HandyAppIcon`, `HandyMark` and `HandyLogo` in `src/components/icons/HandyMark.tsx`.
 
 ## Implementation Notes
@@ -145,3 +152,4 @@ Implementation: `src-tauri/src/overlay.rs` (notch detection from `NSScreen`, top
 | 2026-09-28 | Live words under the island; voice line on a spring     | User wanted to see words as they speak, and a line that follows their voice smoothly.                                                                     |
 | 2026-09-28 | Renamed the app from Handy to Ten-Four                  | "Handy" never read as dictation. Radio slang for "message received" fits speaking orders to agents. Code identifiers stay "handy".                        |
 | 2026-09-28 | Pocket recorder identity selected                       | Cassette Futurism connects the radio name to a clear handheld object. The recorder icon, `TEN-FOUR` lockup, and `10.4` wordmark were explicitly approved. |
+| 2026-12-24 | Reel zero in Graphite replaces the recorder icon        | User wanted the look of a late-1970s personal cassette player, with bevelled edges, a large softbox and moulded grain. Picked from five 3D designs.       |

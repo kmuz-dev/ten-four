@@ -1,7 +1,8 @@
-import React, { useId } from "react";
+import React from "react";
+import appIconUrl from "./app-icon.png";
 
 // Code identifiers retain the upstream Handy name. The visible identity is
-// Ten-Four: a pocket recorder mark and two approved wordmarks.
+// Ten-Four: the Reel zero app icon and two approved wordmarks.
 const PRODUCT_NAME = "Ten-Four";
 
 interface SizeProps {
@@ -54,64 +55,20 @@ export const TenFourWordmark: React.FC<WordmarkProps> = ({
   </svg>
 );
 
-/** Full-color app icon: the squircle is the recorder face, edge to edge. */
-export const HandyAppIcon: React.FC<SizeProps> = ({ size = 64, className }) => {
-  const id = useId().replace(/:/g, "");
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="8 8 112 112"
-      className={className}
-      aria-hidden
-    >
-      <defs>
-        <linearGradient id={`${id}base`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E8E2D5" />
-          <stop offset="1" stopColor="#B2A997" />
-        </linearGradient>
-        <filter id={`${id}shadow`} x="-30%" y="-30%" width="160%" height="170%">
-          <feDropShadow dx="0" dy="3" stdDeviation="3" floodOpacity=".28" />
-        </filter>
-      </defs>
-
-      <rect
-        x="12"
-        y="12"
-        width="104"
-        height="104"
-        rx="23.5"
-        fill={`url(#${id}base)`}
-        filter={`url(#${id}shadow)`}
-      />
-      <rect
-        x="12.4"
-        y="12.4"
-        width="103.2"
-        height="103.2"
-        rx="23.1"
-        fill="none"
-        stroke="rgba(255,255,255,.51)"
-        strokeWidth="0.8"
-      />
-
-      <rect x="22" y="22" width="84" height="40" rx="10" fill="#29292C" />
-      <g transform="translate(29.7 30.8) scale(1.4)" fill="#F2F1EE">
-        <path d={NUMERIC_WORDMARK_PATH} fillRule="evenodd" />
-        <circle cx="28.5" cy="13" r="2.25" fill="#FF4A26" />
-      </g>
-
-      <g fill="#343438">
-        <rect x="22" y="70" width="26" height="36" rx="8" />
-        <rect x="51" y="70" width="26" height="36" rx="8" />
-        <rect x="80" y="70" width="26" height="36" rx="8" />
-      </g>
-      <circle cx="35" cy="88" r="7" fill="#FF4A26" />
-      <rect x="59.5" y="83.5" width="9" height="9" rx="1.2" fill="#DDD6C7" />
-      <path d="m89 82 10 6-10 6Z" fill="#DDD6C7" />
-    </svg>
-  );
-};
+/**
+ * Full-color app icon: a cassette player whose zero is a tape reel.
+ * `scripts/gen_brand_assets.py` writes the picture.
+ */
+export const HandyAppIcon: React.FC<SizeProps> = ({ size = 64, className }) => (
+  <img
+    src={appIconUrl}
+    width={size}
+    height={size}
+    className={className}
+    alt=""
+    draggable={false}
+  />
+);
 
 /** One-color recorder mark for small UI and tray-sized applications. */
 export const HandyMark: React.FC<SizeProps & { live?: boolean }> = ({
@@ -159,7 +116,7 @@ interface HandyLogoProps {
   wordmark?: "name" | "numeric";
 }
 
-/** Pocket recorder icon paired with either approved Ten-Four wordmark. */
+/** App icon paired with either approved Ten-Four wordmark. */
 export const HandyLogo: React.FC<HandyLogoProps> = ({
   iconSize = 36,
   className = "",

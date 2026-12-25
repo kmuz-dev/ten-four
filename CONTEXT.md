@@ -9,14 +9,22 @@ The product display name, from the radio reply "10-4", meaning "message received
 The repo, bundle identifier (`com.kuda.handy`), binary, and code identifiers keep the old "handy" name on purpose.
 _Avoid_: Handy, TenFour
 
-**Pocket recorder mark**:
-The approved standalone symbol.
-It combines a handheld cassette recorder with a compact walkie-talkie: a channel display, short antenna, and record, stop, and play controls.
-_Avoid_: Keycap, battery glyph, generic letter O, microphone
+**Reel zero**:
+The approved logo: a cassette player in graphite and metal, seen face on.
+The zero of `10.4` behind its window is a tape reel, and its record key is Tally orange.
+_Avoid_: Walkman (another company's trademark), recorder, keycap, microphone
 
 **App icon**:
-The platform-specific warm equipment squircle containing the full-color **Pocket recorder mark**.
-_Avoid_: Replacing the recorder with an abstract symbol
+The full-color picture of **Reel zero** that each platform shows for the app.
+_Avoid_: A painted shadow, a flat redraw, or a three-quarter view
+
+**Small drawing**:
+The version of **Reel zero** that the macOS and Windows icon files use at 24 px and below, with only the reel and the record key.
+_Avoid_: Shrinking the full drawing until the number blurs
+
+**Menu bar mark**:
+The one-color pocket recorder in the menu bar: a body, a display, a short antenna and three controls.
+_Avoid_: Using it as the logo
 
 **Name wordmark**:
 The custom uppercase `TEN-FOUR` lettering selected from the secondary lockup.
@@ -35,19 +43,19 @@ Outside locked identity artwork, Tally remains reserved for active recording sta
 
 ## Relationships
 
-- The **Pocket recorder mark** identifies the product without either wordmark.
-- The **App icon** contains the full-color **Pocket recorder mark** and the `10.4` channel display.
+- **Reel zero** identifies the product without either wordmark.
+- The **App icon** uses the full drawing of **Reel zero** where the number can be read, and the **Small drawing** below that.
 - The **Name wordmark** pairs with the icon in the settings sidebar and other compact horizontal lockups.
 - The **Numeric wordmark** pairs with the icon in onboarding and larger brand moments.
-- The one-color tray mark reduces the recorder to its enclosure, display, antenna, and three controls.
-- The tray record control uses Tally only while recording so activity remains legible.
+- The **Menu bar mark** has a different shape for idle, recording and transcribing, so its state is readable without color.
+- The color tray icon on Linux is the **Small drawing**, and its lit window shows the state.
 - The orange period remains part of the **Numeric wordmark** in light, dark, and idle contexts.
 
 ## Approved source
 
-- Concept boards and decision record: the `design/` folder at tag `v0.9.7`.
-  Read the decision with `git show v0.9.7:design/ten-four-logo-exploration/direction-approved.md`.
-- Frontend vectors: `src/components/icons/HandyMark.tsx`
+- Logo model and masters: `scripts/app-icon`
+- Decision record: the Decisions Log in `DESIGN.md`, 2026-12-24
+- Wordmarks: `design/ten-four-logo-exploration/direction-approved.md` at tag `v0.9.7`, drawn in `src/components/icons/HandyMark.tsx`
 - Platform generator: `scripts/gen_brand_assets.py`
 
 ## Example dialogue
