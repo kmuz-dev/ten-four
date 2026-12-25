@@ -213,6 +213,25 @@ bun run tauri build --bundles deb
 
 Then install using the deb extraction method above.
 
+### Windows build fails in `ort-sys`
+
+With Rust 1.100 or later, the build can stop with this error:
+
+```
+error: failed to run custom build command for `ort-sys v2.0.0-rc.12`
+...
+The system cannot find the path specified.
+```
+
+That version of `ort-sys` [looks for a build folder that newer Rust versions no longer make](https://github.com/pykeio/ort/issues/674).
+Use Rust 1.99.1 for this project instead.
+Run these in the `ten-four` folder, then build again:
+
+```powershell
+rustup toolchain install 1.99.1
+rustup override set 1.99.1
+```
+
 ### Windows build fails with path-limit errors (`MSB3491` / `FTK1011` / `MSB6003`)
 
 On Windows the native build can fail partway through `transcribe-cpp-sys` with
