@@ -110,11 +110,22 @@ bun tauri dev
 
 ### 4. Build for Production
 
+Use the command for your system:
+
 ```bash
+# macOS: the app
 bun run tauri build
+
+# Windows: an installer
+bun run tauri build --bundles nsis
+
+# Linux: a deb package (or use rpm or appimage)
+bun run tauri build --bundles deb
 ```
 
-This compiles a release binary and generates platform-specific bundles (deb, rpm, AppImage on Linux; dmg on macOS; msi on Windows).
+The result is in `src-tauri/target/release/bundle/`.
+On Windows and Linux, always name the bundle.
+The project's default is the Mac app, so without `--bundles` you only get the raw binary.
 
 ## Linux Install (from source)
 
@@ -197,10 +208,29 @@ cd src-tauri/target/release/bundle/appimage
 **Workaround:** The binary, deb, and rpm bundles all build fine — only the AppImage step fails. To skip it:
 
 ```bash
-bun run tauri build -- --bundles deb
+bun run tauri build --bundles deb
 ```
 
 Then install using the deb extraction method above.
+
+### Windows build fails in `ort-sys`
+
+With Rust 1.100 or later, the build can stop with this error:
+
+```
+error: failed to run custom build command for `ort-sys v2.0.0-rc.12`
+...
+The system cannot find the path specified.
+```
+
+That version of `ort-sys` [looks for a build folder that newer Rust versions no longer make](https://github.com/pykeio/ort/issues/674).
+Use Rust 1.99.1 for this project instead.
+Run these in the `ten-four` folder, then build again:
+
+```powershell
+rustup toolchain install 1.99.1
+rustup override set 1.99.1
+```
 
 ### Windows build fails with path-limit errors (`MSB3491` / `FTK1011` / `MSB6003`)
 

@@ -97,6 +97,10 @@ jobs:
       - name: install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
+          # Rust 1.100 moved Cargo's build folders, and ort-sys 2.0.0-rc.12 (which transcribe-rs 0.3.8
+          # requires) then fails to copy DirectML.dll on Windows ARM64: https://github.com/pykeio/ort/issues/674
+          # Go back to stable once transcribe-rs uses ort-sys 2.0.0-rc.15 or later.
+          toolchain: ${{ contains(inputs.platform, 'windows') && contains(inputs.target, 'aarch64') && '1.99.1' || 'stable' }}
           # Those targets are only used on macos runners so it's in an `if` to slightly speed up windows and linux builds.
           targets: ${{ contains(inputs.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
