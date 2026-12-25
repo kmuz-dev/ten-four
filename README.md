@@ -42,7 +42,8 @@ Check [Releases](../../releases) for new versions.
 
 There is no ready-made Ten-Four download for these yet, but you can build it yourself.
 The code is cross-platform, but I have only tested it on a Mac, so expect rough edges.
-Follow [BUILD.md](BUILD.md) for your system (Windows and Linux need a few extra tools, listed there), then run `bun run tauri build`.
+Follow [BUILD.md](BUILD.md) for your system.
+It lists the extra tools that Windows and Linux need, and the [build command](BUILD.md#4-build-for-production) for each system.
 On Windows and Linux, a few things work differently:
 
 - **App Styles** can't tell which app you're typing into yet, so Smart Format always uses its default style.

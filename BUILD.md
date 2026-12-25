@@ -110,11 +110,22 @@ bun tauri dev
 
 ### 4. Build for Production
 
+Use the command for your system:
+
 ```bash
+# macOS: the app
 bun run tauri build
+
+# Windows: an installer
+bun run tauri build --bundles nsis
+
+# Linux: a deb package (or use rpm or appimage)
+bun run tauri build --bundles deb
 ```
 
-This compiles a release binary and generates platform-specific bundles (deb, rpm, AppImage on Linux; dmg on macOS; msi on Windows).
+The result is in `src-tauri/target/release/bundle/`.
+On Windows and Linux, always name the bundle.
+The project's default is the Mac app, so without `--bundles` you only get the raw binary.
 
 ## Linux Install (from source)
 
@@ -197,7 +208,7 @@ cd src-tauri/target/release/bundle/appimage
 **Workaround:** The binary, deb, and rpm bundles all build fine — only the AppImage step fails. To skip it:
 
 ```bash
-bun run tauri build -- --bundles deb
+bun run tauri build --bundles deb
 ```
 
 Then install using the deb extraction method above.
